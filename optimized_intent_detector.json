@@ -1,0 +1,79 @@
+{
+  "classify": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "query": "How many HCP merge recommendations are pending?",
+        "chat_history": "",
+        "metadata_context": "<schema>",
+        "intent": "data_query",
+        "chart_type": "None",
+        "is_follow_up": false
+      },
+      {
+        "augmented": true,
+        "query": "Give me a bar chart of pipeline runs by verdict.",
+        "chat_history": "",
+        "metadata_context": "<schema>",
+        "intent": "data_query",
+        "chart_type": "bar",
+        "is_follow_up": false
+      },
+      {
+        "query": "how's your day going?",
+        "chat_history": "",
+        "metadata_context": "<schema>",
+        "intent": "out_of_scope",
+        "chart_type": "None",
+        "is_follow_up": false
+      },
+      {
+        "query": "What is the capital of France?",
+        "chat_history": "",
+        "metadata_context": "<schema>",
+        "intent": "out_of_scope",
+        "chart_type": "None",
+        "is_follow_up": false
+      }
+    ],
+    "signature": {
+      "instructions": "You are a master intent classifier for a data stewardship chatbot.\nClassify the user's query into exactly ONE intent by evaluating rules in priority order:\n\nINTENT CATEGORIES (evaluate top to bottom, first match wins):\n1. 'greeting'              -> Pure greetings (hi, hello, good morning).\n2. 'gratitude'             -> Pure thank-you messages.\n3. 'out_of_scope'          -> General knowledge, chit-chat, non-data questions.\n   EXCEPTION: Domain keyword + causal language -> 'data_query'.\n   EXCEPTION: Platform identity/capability questions -> 'data_definitions'.\n4. 'data_definitions'      -> \"What is X?\", \"define X\", platform identity,\n                              capability questions, conceptual explanations.\n5. 'follow_up_viz_change'  -> ONLY changes chart type for prior data.\n6. 'follow_up_data_query'  -> Follow-up needing new data, filters, or\n                              reasoning/causes about prior results.\n7. 'data_query'            -> DEFAULT: any data retrieval, calculation,\n                              comparison, analysis, or hybrid analytical query.\n\nCRITICAL RULES:\n- Mixed greeting + data question -> classify by data intent only.\n- \"Why\" / causal questions about prior data -> 'follow_up_data_query', NOT 'out_of_scope'.\n- Domain keywords (DCR, merge, pipeline, DQ, HCP, HCO, cluster, etc.)\n  + external/causal language -> 'data_query', NEVER 'out_of_scope'.\n- out_of_scope classification ignores conversation history.",
+      "fields": [
+        {
+          "prefix": "Query:",
+          "description": "The user's current natural language query"
+        },
+        {
+          "prefix": "Chat History:",
+          "description": "Previous conversation turns providing context"
+        },
+        {
+          "prefix": "Metadata Context:",
+          "description": "Database schema context: table names, columns, and descriptions"
+        },
+        {
+          "prefix": "Intent:",
+          "description": "Exactly one of: data_query | greeting | gratitude | out_of_scope | data_definitions | follow_up_viz_change | follow_up_data_query"
+        },
+        {
+          "prefix": "Chart Type:",
+          "description": "Explicit chart type if mentioned (bar, pie, line, etc.), otherwise 'None'"
+        },
+        {
+          "prefix": "Is Follow Up:",
+          "description": "True if query references or builds on previous conversation; False otherwise"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.2.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}
